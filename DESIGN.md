@@ -20,7 +20,7 @@ An established institution crossed with an honest indie-development workbench: s
 - Neutral charcoal, off-white, and restrained gold are the website palette. Existing game art retains its own colors.
 - Public copy must be plainspoken, specific, and supported by the game or studio activity.
 - Avoid formulaic AI-writing patterns, abstract brand manifestos, repeated three-part slogans, and generic corporate filler.
-- Editorial serif headlines may carry emotion; body copy must use ordinary verbs and natural sentence rhythm.
+- Headlines may carry emotion; body copy must use ordinary verbs and natural sentence rhythm.
 - Avoid repeated eyebrow/heading/card formulas across every section.
 - Do not repeatedly use eyebrow + giant heading + paragraph + equal cards as a page template.
 - Avoid glassmorphism, excessive glow, fake app windows, floating badges, and generic AI gradients.
@@ -31,7 +31,7 @@ An established institution crossed with an honest indie-development workbench: s
 - Avoid volatile proof points such as live review counts unless they are automated or deliberately maintained.
 - Do not publicly name or promote an unrevealed game without explicit owner approval.
 - Do not expose a founder's personal name or address by default.
-- No public Portfolio Playthrough promotion while the initiative is paused.
+- Do not publicly promote a paused initiative.
 - Legal and support pages prioritize clarity over clever branding.
 - Direct sales may be designed for, but no purchase CTA may appear until checkout, fulfillment, refund, privacy, and support systems are ready.
 
@@ -53,8 +53,8 @@ Mobile layouts must preserve hierarchy, real imagery, readable tap targets, and 
 
 The current-art review uses neutral charcoal, off-white and restrained gold.
 `studio-refresh.css` supplies the new shared presentation.
-MSO and Dealer Principal now have their own pages. The full newsletter signup
-retains the existing Brevo embed on `dispatch.html`, linked from every footer.
+MSO and Dealer Principal now have their own pages. The former game newsletter is
+retired; `dispatch.html` is a noindex information page, and Updates is in the main navigation.
 Home is a short introduction, not a single-page application.
 Artwork provenance is recorded in `assets/games/sources.json`. No generated
 substitute art from the early design mockups is used.
@@ -80,8 +80,8 @@ These principles apply across the public website and should inform game/UI work 
 - **Family Office Simulator:** institutional private-wealth office; credible finance/operations; restrained and established.
 - **Main Street Operator:** grounded Main Street small-business operations; practical, physical, and approachable.
 - **Dealer Principal:** polished modern U.S. automotive retail; operational rather than luxury-car advertising.
-- **Vitalis Control Room:** serious professional operations console; calm authority, not cyberpunk/hacker styling.
 - **Vitalis website:** premium simulation studio; games and real development evidence first, never an AI-startup landing page.
+- Identities for unannounced projects are kept outside this public repository.
 
 ## Impeccable pilot policy
 
