@@ -52,6 +52,19 @@
 
   window.matchMedia('(min-width: 901px)').addEventListener('change', event => { if (event.matches) setMenuState(false); });
 
+  // Open the Updates archive when a link points at an entry inside it.
+  const revealHashTarget = () => {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+    const archive = target?.closest('details');
+    if (!archive) return;
+    archive.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  };
+  revealHashTarget();
+  window.addEventListener('load', () => setTimeout(revealHashTarget, 0));
+  window.addEventListener('hashchange', revealHashTarget);
+
   document.querySelectorAll('[data-year]').forEach(el => {
     el.textContent = new Date().getFullYear();
   });

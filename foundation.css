@@ -399,8 +399,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--brand-gold-bright)}
 }
 .news-card.featured::before{background:var(--brand-gold-bright)}
 .update-list article{
-  position:relative;
-  transition:background .18s ease,padding-inline .18s ease
+  position:relative
 }
 .update-list article::before{
   content:"";
@@ -410,10 +409,6 @@ a:focus-visible,button:focus-visible{outline-color:var(--brand-gold-bright)}
   bottom:28px;
   width:2px;
   background:linear-gradient(var(--brand-gold),transparent)
-}
-.update-list article:hover{
-  padding-inline:18px;
-  background:linear-gradient(90deg,rgba(216,165,47,.06),transparent 78%)
 }
 .faq details{position:relative;padding-right:38px}
 .faq summary::after{
@@ -532,5 +527,5 @@ a:focus-visible,button:focus-visible{outline-color:var(--brand-gold-bright)}
 .privacy-content p,.privacy-content li{color:#53656a;font-size:17px}
 .privacy-content ul{padding-left:22px}
 .privacy-content a{color:#8b6413;font-weight:800}
-.privacy-meta{margin-top:22px;color:#9aadb2;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.privacy-meta{margin-top:22px;color:#626260;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
 @media(max-width:760px){.privacy-content h2{font-size:30px}}

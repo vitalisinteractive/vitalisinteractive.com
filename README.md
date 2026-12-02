@@ -48,7 +48,7 @@ GitHub Pages serves the repository root from `main` at `vitalisinteractive.com`.
 The current-art review uses neutral charcoal, off-white and restrained gold.
 `studio-refresh.css` supplies the new shared presentation.
 MSO and Dealer Principal now have their own pages. The former game newsletter is retired; `dispatch.html` is a noindex information page,
-not a live Brevo signup, and the footer links directly to Updates.
+not a live Brevo signup, and Updates is in the main navigation.
 Home is a short introduction, not a single-page application.
 Artwork provenance is recorded in `assets/games/sources.json`. No generated
 substitute art from the early design mockups is used.
