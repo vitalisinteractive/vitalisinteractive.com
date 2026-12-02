@@ -29,6 +29,7 @@
 .vi-archive summary h2{margin:0;font-size:28px;letter-spacing:-.03em}.vi-archive summary span{font-size:14px;color:var(--vi-muted)}
 .vi-site .vi-archive .update-list article:first-child{border-top:0}
 .vi-legacy .studio-next{margin:34px 0 0}
+.vi-gallery-pair figure:first-child{grid-column:auto}
 .vi-site .update-list article{scroll-margin-top:110px}
 /* Temporary FOS Steam Autumn Sale banner. Hidden by default and revealed by site.js only while the sale is live. */
 .vi-sale-banner{background:#efe4cb;color:#181818;border-bottom:1px solid #cfbd96}
