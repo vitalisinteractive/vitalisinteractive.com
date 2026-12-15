@@ -160,5 +160,22 @@
     "short_description": "Run a franchised car dealership from the inside. Buy and price inventory, desk deals, manage F&amp;I, service, parts, staff, OEM relationships, cash flow, and customer satisfaction in a realistic first-person dealership management simulation.",
     "coming_soon": true,
     "retrieved_utc": "2026-09-15T16:42:56Z"
+  },
+  "vitalis_business_simulations": {
+    "bundleid": 92639,
+    "name": "Vitalis Business Simulations",
+    "store_url": "https://store.steampowered.com/bundle/92639/Vitalis_Business_Simulations/",
+    "capsule": {
+      "source_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/bundles/92639/j59mszebzb4nbrc7/98dd85ab7afb17f0f0b832b5f9c80d91880eaf4e/header_ratio.jpg?t=1797350185",
+      "source_sha256": "c9b89ca50ced18648bf5326d2d59b083cb0fc90115a2dea8bdb17b903da30ee8",
+      "path": "assets/games/vitalis-business-simulations-capsule.webp",
+      "width": 460,
+      "height": 215,
+      "original_width": 460,
+      "original_height": 215,
+      "sha256": "5d8b9531ce4a691ca613d48a42ab99275cfde2b05a3f5898c1581f70ce647094",
+      "treatment": "WebP compression only; no crop, resize, retouch, or recolor"
+    },
+    "retrieved": "2026-12-15"
   }
 }

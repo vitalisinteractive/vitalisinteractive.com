@@ -30,6 +30,15 @@ ACTIVE_DOCUMENTS = ("README.md", "DESIGN.md", "PRODUCT.md", "AGENTS.md")
 OLD_PUBLIC_EMAIL = "vitalisinteractive@gmail.com"
 TRACKER_URL = "https://tracker.metricool.com/resources/be.js"
 TRACKER_HASH = "f0e9f7ba2d868aa7d04d28c28366f0ec"
+MSO_PAGE = "main-street-operator.html"
+MSO_RELEASE_PAGES = ("index.html", "games.html", MSO_PAGE)
+MSO_STATUS = "Available now · Steam Early Access"
+MSO_STORE_URL = "https://store.steampowered.com/app/5070740/Main_Street_Operator/"
+MSO_DEMO_URL = f"{MSO_STORE_URL}#game_area_purchase"
+BUNDLE_URL = "https://store.steampowered.com/bundle/92639/Vitalis_Business_Simulations/"
+BUNDLE_CAPSULE = "assets/games/vitalis-business-simulations-capsule.webp"
+BUNDLE_FEATURE_PAGES = ("index.html", "games.html")
+BUNDLE_PRODUCT_PAGES = ("family-office-simulator.html", MSO_PAGE)
 
 
 def _decode(values: tuple[int, ...]) -> str:
@@ -87,11 +96,13 @@ class PageParser(HTMLParser):
         self.images: list[dict[str, str]] = []
         self.stylesheets: list[str] = []
         self.scripts: list[str] = []
+        self.metadata: dict[str, str] = {}
+        self.links: list[dict[str, str]] = []
         self.nav_links: list[dict[str, str]] = []
         self.footer_links: list[str] = []
         self._in_primary_nav = False
         self._in_footer = False
-        self._current_nav_link: dict[str, str] | None = None
+        self._current_link: dict[str, str] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key: value or "" for key, value in attrs}
@@ -110,26 +121,32 @@ class PageParser(HTMLParser):
             self.stylesheets.append(values.get("href", ""))
         elif tag == "script" and values.get("src"):
             self.scripts.append(values["src"])
-        elif tag == "a" and self._in_primary_nav:
-            self._current_nav_link = {
+        elif tag == "meta":
+            key = values.get("name") or values.get("property")
+            if key:
+                self.metadata[key] = values.get("content", "")
+        elif tag == "a":
+            self._current_link = {
                 "href": values.get("href", ""),
                 "current": values.get("aria-current", ""),
+                "class": values.get("class", ""),
                 "text": "",
             }
-        elif tag == "a" and self._in_footer:
-            self.footer_links.append(values.get("href", ""))
+            if self._in_footer:
+                self.footer_links.append(values.get("href", ""))
 
     def handle_data(self, data: str) -> None:
-        if self._current_nav_link is not None:
-            self._current_nav_link["text"] += data
+        if self._current_link is not None:
+            self._current_link["text"] += data
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "a" and self._current_nav_link is not None:
-            self._current_nav_link["text"] = " ".join(
-                self._current_nav_link["text"].split()
-            )
-            self.nav_links.append(self._current_nav_link)
-            self._current_nav_link = None
+        if tag == "a" and self._current_link is not None:
+            link = self._current_link
+            link["text"] = " ".join(link["text"].split())
+            self.links.append(link)
+            if self._in_primary_nav:
+                self.nav_links.append(link)
+            self._current_link = None
         elif tag == "nav" and self._in_primary_nav:
             self._in_primary_nav = False
         elif tag == "footer" and self._in_footer:
@@ -225,17 +242,106 @@ def _page_errors(page: Path, text: str, parser: PageParser) -> list[str]:
     return errors
 
 
+def _mso_errors(page_name: str, text: str, parser: PageParser) -> list[str]:
+    errors: list[str] = []
+    if page_name == MSO_PAGE:
+        sections = re.findall(r"<section\b[^>]*>.*?</section>", text, flags=re.DOTALL)
+        feature = next((section for section in sections if 'class="vi-product-hero"' in section), "")
+        release_copy = text
+    else:
+        cards = re.findall(r"<article\b[^>]*>.*?</article>", text, flags=re.DOTALL)
+        feature = next((card for card in cards if f'href="{MSO_PAGE}"' in card), "")
+        dealer_card = next((card for card in cards if 'href="dealer-principal.html"' in card), "")
+        if "Free demo · Full game coming soon" not in dealer_card:
+            errors.append(f"{page_name}: Dealer Principal card must retain its coming-soon status")
+        release_copy = feature
+
+    if MSO_STATUS not in feature:
+        errors.append(f"{page_name}: MSO feature is missing its Steam Early Access status")
+    if re.search(r"coming soon|wishlist|still in development", release_copy, flags=re.IGNORECASE):
+        errors.append(f"{page_name}: outdated MSO prerelease copy")
+
+    feature_parser = PageParser()
+    feature_parser.feed(feature)
+    actions = [
+        (link["text"].removesuffix(" ↗"), link["href"], "vi-primary" in link["class"].split())
+        for link in feature_parser.links
+        if "vi-button" in link["class"].split() or "vi-inline-link" in link["class"].split()
+    ]
+    expected_actions = [
+        ("Get it on Steam", MSO_STORE_URL, True),
+        ("Play the free demo", MSO_DEMO_URL, False),
+    ]
+    if page_name == MSO_PAGE:
+        expected_actions.append(("Get the Steam bundle", BUNDLE_URL, False))
+    if actions != expected_actions:
+        errors.append(f"{page_name}: MSO must show the Steam purchase first and the free demo second")
+
+    if page_name == MSO_PAGE:
+        demo_links = [
+            link["href"] for link in parser.links
+            if link["text"].removesuffix(" ↗") == "Play the free demo"
+        ]
+        if demo_links != [MSO_DEMO_URL, MSO_DEMO_URL]:
+            errors.append(f"{page_name}: both MSO demo links must open the Steam download section")
+
+    for field in ("description", "og:description", "twitter:description"):
+        if "Main Street Operator in Steam Early Access" not in parser.metadata.get(field, ""):
+            errors.append(f"{page_name}: {field} is missing the MSO Early Access release")
+
+    return errors
+
+
+def _bundle_errors(page_name: str, text: str, parser: PageParser) -> list[str]:
+    errors: list[str] = []
+    bundle_links = [link for link in parser.links if link["href"] == BUNDLE_URL]
+    if len(bundle_links) != 1:
+        errors.append(f"{page_name}: expected one link to the official Vitalis Steam bundle")
+
+    if page_name in BUNDLE_PRODUCT_PAGES:
+        if bundle_links and "vi-inline-link" not in bundle_links[0]["class"].split():
+            errors.append(f"{page_name}: the Steam bundle must be a secondary purchase option")
+        return errors
+
+    sections = re.findall(r"<section\b[^>]*>.*?</section>", text, flags=re.DOTALL)
+    feature = next((section for section in sections if 'id="vitalis-bundle-title"' in section), "")
+    feature_parser = PageParser()
+    feature_parser.feed(feature)
+    if not any(link["href"] == BUNDLE_URL for link in feature_parser.links):
+        errors.append(f"{page_name}: the bundle feature must link to Steam")
+    if [image.get("src") for image in feature_parser.images] != [BUNDLE_CAPSULE]:
+        errors.append(f"{page_name}: the bundle feature must use the local Steam capsule")
+    if (
+        "Vitalis Business Simulations" not in feature
+        or "Family Office Simulator and Main Street Operator" not in feature
+        or re.findall(r"\d+%", feature) != ["15%"]
+        or re.search(r"[$€£]\s*\d", feature)
+    ):
+        errors.append(f"{page_name}: the bundle feature must show both games and only the standard 15% discount")
+
+    return errors
+
+
 def main() -> int:
     errors: list[str] = []
     public_pages = sorted(ROOT.glob("*.html"))
     if not public_pages:
         errors.append("No public HTML pages were found.")
+    for required_page in (*MSO_RELEASE_PAGES, "family-office-simulator.html"):
+        if not (ROOT / required_page).is_file():
+            errors.append(f"{required_page}: required release page is missing")
 
     for page in public_pages:
         text = page.read_text(encoding="utf-8")
         parser = PageParser()
         parser.feed(text)
         errors.extend(_page_errors(page, text, parser))
+        if page.name in MSO_RELEASE_PAGES:
+            errors.extend(_mso_errors(page.name, text, parser))
+        if page.name in (*BUNDLE_FEATURE_PAGES, *BUNDLE_PRODUCT_PAGES):
+            errors.extend(_bundle_errors(page.name, text, parser))
+        if page.name in ("index.html", MSO_PAGE, "dealer-principal.html") and "Steam Next Fest" in text:
+            errors.append(f"{page.name}: expired event promotion remains on a live demo page")
 
     active_text = "\n".join(
         (ROOT / name).read_text(encoding="utf-8")
@@ -257,16 +363,6 @@ def main() -> int:
     if "Steam is the canonical source for complete Family Office Simulator patch notes." not in product_text:
         errors.append("PRODUCT.md is missing the current FOS update-authority rule.")
 
-    mso_path = ROOT / "main-street-operator.html"
-    mso_text = mso_path.read_text(encoding="utf-8") if mso_path.exists() else ""
-    for protected_marker in (
-        "Free demo available · Full game coming soon",
-        "Play the free demo on Steam",
-        "Free demo available now",
-    ):
-        if protected_marker not in mso_text:
-            errors.append(f"MSO demo availability markers are missing: {protected_marker}")
-
     dp_path = ROOT / "dealer-principal.html"
     dp_text = dp_path.read_text(encoding="utf-8") if dp_path.exists() else ""
     for protected_marker in (
@@ -277,15 +373,6 @@ def main() -> int:
     ):
         if protected_marker not in dp_text:
             errors.append(f"DP public demo markers are missing: {protected_marker}")
-
-    home_text = (ROOT / "index.html").read_text(encoding="utf-8")
-    if "Free demos available now" not in home_text:
-        errors.append("Homepage is missing the evergreen free-demo heading.")
-
-    for page_name in ("index.html", "main-street-operator.html", "dealer-principal.html"):
-        page_text = (ROOT / page_name).read_text(encoding="utf-8")
-        if "Steam Next Fest" in page_text:
-            errors.append(f"{page_name}: expired event promotion remains on a live demo page")
 
     latest_path = ROOT / "latest.html"
     latest_text = latest_path.read_text(encoding="utf-8") if latest_path.exists() else ""
