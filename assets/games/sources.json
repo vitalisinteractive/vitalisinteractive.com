@@ -15,41 +15,53 @@
     },
     "screenshots": [
       {
-        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4820790/03d31b222e0bb3b7548033f1cb418ae90ec0de66/ss_03d31b222e0bb3b7548033f1cb418ae90ec0de66.1920x1080.jpg?t=1785250839",
-        "source_sha256": "c0a2513ddd208c832e11e6c415bd0a6a1d5f55111e2f6b5330355eaaa2cc0e23",
+        "source": "Steam-installed Windows commercial build",
+        "build_id": 27422210,
+        "captured": "2026-12-17",
+        "capture_scene": "office",
+        "capture_context": "Fresh fictional Inheritance campaign in an isolated profile",
+        "source_sha256": "3e917cd04437497143caa3e93a09c109c146e06f5d697d8e17f4014e9125f033",
         "path": "assets/games/fos-gameplay-1.webp",
         "width": 1920,
         "height": 1080,
         "original_width": 1920,
         "original_height": 1080,
-        "sha256": "67f6b8047465cc53e51854a2c885709af094b908bfa102c2f5558ae7a6237d6c",
-        "treatment": "aspect-preserving resize and WebP compression only"
+        "sha256": "0869d2ceee948d0c080acdbf6b72659d24b07d7437a238d760cabf9ce236f6a9",
+        "treatment": "WebP compression only"
       },
       {
-        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4820790/a9874181d525bcd03ce332e04866bb6d002ffde3/ss_a9874181d525bcd03ce332e04866bb6d002ffde3.1920x1080.jpg?t=1785250839",
-        "source_sha256": "844f58fb10d228e382e631d24a42291f31bc698725845e952a3b37e6ac622808",
+        "source": "Steam-installed Windows commercial build",
+        "build_id": 27422210,
+        "captured": "2026-12-17",
+        "capture_scene": "property",
+        "capture_context": "Fresh fictional Inheritance campaign in an isolated profile",
+        "source_sha256": "986da8a54252b80c16eb12dec88816d8d20fdaae75505a7f7eaf809895b3e40d",
         "path": "assets/games/fos-gameplay-2.webp",
         "width": 1920,
         "height": 1080,
         "original_width": 1920,
         "original_height": 1080,
-        "sha256": "2d49b8dce06d3fdc0b9ce34fe8e3b53a26ed4b97a19b36762cb632876435ef07",
-        "treatment": "aspect-preserving resize and WebP compression only"
+        "sha256": "1ccbe185887b321f1b7a3b18d47a5291e094355c92afdc35bce93d694e0221b0",
+        "treatment": "WebP compression only"
       },
       {
-        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4820790/aed39abe9b9d91840ffaf3730f496ff8ecfc3c46/ss_aed39abe9b9d91840ffaf3730f496ff8ecfc3c46.1920x1080.jpg?t=1785250839",
-        "source_sha256": "60d95ee675211d373d9f1fdf9cfc5c77255bb73d7f91d56ce891ab09c7a7396a",
+        "source": "Steam-installed Windows commercial build",
+        "build_id": 27422210,
+        "captured": "2026-12-17",
+        "capture_scene": "books",
+        "capture_context": "Fresh fictional Inheritance campaign in an isolated profile",
+        "source_sha256": "77f84e6091332d184a518b30b7dbb0b2d80dd239cce532da2f658be4e89aed89",
         "path": "assets/games/fos-gameplay-3.webp",
         "width": 1920,
         "height": 1080,
         "original_width": 1920,
         "original_height": 1080,
-        "sha256": "bec68cdc4d37cea6adb98d7d7a96ed89206c00e8c5efb94eb0f42dc6bfe2ddd4",
-        "treatment": "aspect-preserving resize and WebP compression only"
+        "sha256": "1f7153e791e17db5b63e5037fbb7823e267cb6a2b6f942b887105720e883a991",
+        "treatment": "WebP compression only"
       }
     ],
     "store_url": "https://store.steampowered.com/app/4820790/",
-    "short_description": "Build and manage a real multi\u2011entity family office as you acquire properties, hire staff, structure trusts, and grow generational wealth through authentic financial systems.",
+    "short_description": "Turn a fortune into an institution. Negotiate commercial real estate, compare lenders, run properties and small businesses, keep the books, hire staff and prepare the next generation to take over \u2014 month by month, in a simulation where every decision compounds.",
     "coming_soon": false,
     "retrieved_utc": "2026-09-15T16:42:49Z"
   },
@@ -69,43 +81,44 @@
     },
     "screenshots": [
       {
-        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5070740/1f18214e98e6046b4430d00a629803f306975209/ss_1f18214e98e6046b4430d00a629803f306975209.1920x1080.jpg?t=1789417247",
-        "source_sha256": "e77e013b4c45a5b8788fd5e030f783a170bb2cb5f527d83878e79392f8ed1d1f",
+        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5070740/edc04ea6fb9f46bd3eefcb6a583fa123f0132afd/ss_edc04ea6fb9f46bd3eefcb6a583fa123f0132afd.1920x1080.jpg?t=1797350165",
+        "source_sha256": "e28677d3390d6fff8c829815ff9daaec102861405f649a26c62ae609c88c32ad",
         "path": "assets/games/mso-gameplay-1.webp",
-        "width": 1728,
+        "width": 1920,
         "height": 1080,
-        "original_width": 1728,
+        "original_width": 1920,
         "original_height": 1080,
-        "sha256": "ec3d95a9cd0a7dc58bf03314e603d25b0f1b516b3a67fd51a8c90a8833d8096e",
-        "treatment": "aspect-preserving resize and WebP compression only"
+        "sha256": "8a946fc033de2fe20f3cf4f567f49e3cfac3f6af73fd2f1777e820e61a129637",
+        "treatment": "WebP compression only"
       },
       {
-        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5070740/aed319a1142c4f45fa4b041ee132b88ebca84114/ss_aed319a1142c4f45fa4b041ee132b88ebca84114.1920x1080.jpg?t=1789417247",
-        "source_sha256": "b3aad4109366dc46d161dd047bf5777cdf8b409d8cd89e7f8a0fe750347da334",
+        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5070740/1350851dcc27d3314b7e0d66d30029b237b79150/ss_1350851dcc27d3314b7e0d66d30029b237b79150.1920x1080.jpg?t=1797350165",
+        "source_sha256": "e56e8a699dcdf3b935ac5c44372337fb2c8a891e98b21595eef69eabfe05f188",
         "path": "assets/games/mso-gameplay-2.webp",
-        "width": 1728,
+        "width": 1920,
         "height": 1080,
-        "original_width": 1728,
+        "original_width": 1920,
         "original_height": 1080,
-        "sha256": "bf391f20bb75cd66e28f6b96666118b8e618b4360b50d4473490ee7a27491932",
-        "treatment": "aspect-preserving resize and WebP compression only"
+        "sha256": "b52191349690d2d2ba95e1208399b9ced9035475496774974cccb62e80202abf",
+        "treatment": "WebP compression only"
       },
       {
-        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5070740/fd4d4097a11ff49dae2327fae4fd88a3319b428d/ss_fd4d4097a11ff49dae2327fae4fd88a3319b428d.1920x1080.jpg?t=1789417247",
-        "source_sha256": "28e994dbe488ebeb36300912838c841ab48ec9c2c2836543bc3845645ce30a46",
+        "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5070740/295bdd7ca1dfc193a505d505143bbb53d897d457/ss_295bdd7ca1dfc193a505d505143bbb53d897d457.1920x1080.jpg?t=1797350165",
+        "source_sha256": "86e74697b74db7f6a52be69c5fdda5045e173f884fcceff4cf27109dd62a5b88",
         "path": "assets/games/mso-gameplay-3.webp",
-        "width": 1728,
+        "width": 1920,
         "height": 1080,
-        "original_width": 1728,
+        "original_width": 1920,
         "original_height": 1080,
-        "sha256": "159feaedb722b2cccbd1ce785e6ac0f9590caedd850efc03d47890349b0c328d",
-        "treatment": "aspect-preserving resize and WebP compression only"
+        "sha256": "07d0bed8da4b61578a1e66b698e1db10143880153308b885011f8ad5bf5ac2ff",
+        "treatment": "WebP compression only"
       }
     ],
     "store_url": "https://store.steampowered.com/app/5070740/",
-    "short_description": "Buy a tired neighborhood laundromat and turn it around. Walk the floor, clean and repair machines, manage prices and cash flow, modernize the store, win back customers, pay down the seller note, and decide when the business is finally worth keeping\u2014or selling.",
+    "short_description": "Buy a struggling neighborhood laundromat on a seller-financed note and run it yourself, in first person. Empty the coin boxes, count and bank the take, fix or replace worn machines, set prices, add amenities and staff, and decide when the business is worth selling.",
     "coming_soon": false,
-    "retrieved_utc": "2026-10-06T16:06:49Z"
+    "retrieved_utc": "2026-10-06T16:06:49Z",
+    "screenshots_retrieved": "2026-12-17"
   },
   "dp": {
     "appid": 5158570,
