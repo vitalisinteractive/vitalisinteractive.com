@@ -1,5 +1,7 @@
 # Repository instructions
 
+Authorized Vitalis agents must consult the current integrated [company mandate](https://github.com/vitalisinteractive/Vitalis-Studio) and applicable owner decisions before substantive work and acceptance. Keep internal policy contents and private records in their authorized private repository. If access is unavailable, disclose the gap; do not infer extra authority. The website-specific approval, privacy, validation and publication rules below remain binding.
+
 This is the `vitalisinteractive/vitalisinteractive.com` multipage static website. Active public pages are `index.html`, `games.html`, `studio.html`, `latest.html`, `family-office-simulator.html`, `support.html`, `contact.html`, `privacy.html`, and `404.html`. The former `dispatch.html` signup is retired and remains only as a noindex information route. Pages are supported by `styles.css`, `foundation.css`, `site.js`, and `assets/`.
 
 - Keep public writing plainspoken, specific, warm, and verifiable. Avoid formulaic slogans, generic corporate copy, and repeated template sections.
